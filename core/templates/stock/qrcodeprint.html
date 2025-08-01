@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'css/labels.css' %}">
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 20px;">
+    <h2 style="display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-tag"></i> Etiqueta de Local de Estoque
+    </h2>
+    <p>Você pode imprimir esta etiqueta para colar no local físico.</p>
+
+    <div class="etiquetas-grid">
+        {% include "components/label_stocklocation.html" with location=location %}
+    </div>
+</div>
+{% endblock %}

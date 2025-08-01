@@ -1,0 +1,14 @@
+<!--core\templates\components\catalog\product_card.html-->
+<div class="product-list row g-4">
+  {% if products %}
+    {% for product in products %}
+      <div class="col-md-6 col-lg-4">
+        {% include "components/catalog/product_card.html" with product=product only %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12 text-center text-muted">
+      Nenhum produto encontrado com os filtros selecionados.
+    </div>
+  {% endif %}
+</div>

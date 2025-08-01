@@ -1,0 +1,72 @@
+from django.contrib import admin
+from django.urls import path, include
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
+from rest_framework import permissions
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+from django.conf import settings
+from django.conf.urls.static import static
+
+# -------------------------------------------------------------------------
+# 🔹 Configuração da Documentação Swagger
+# -------------------------------------------------------------------------
+schema_view = get_schema_view(
+    openapi.Info(
+        title="Confectionery API",
+        default_version='v1',
+        description="API para gerenciamento de bolos da confeitaria",
+        terms_of_service="https://www.google.com/policies/terms/",
+        contact=openapi.Contact(email="contato@confeitaria.com"),
+        license=openapi.License(name="BSD License"),
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
+)
+
+# -------------------------------------------------------------------------
+# 🔹 URL Patterns do Projeto
+# -------------------------------------------------------------------------
+urlpatterns = [
+    # Admin Django
+    path('admin/', admin.site.urls),
+
+    # ---------------------------------------------------------------------
+    # 🔐 Autenticação JWT
+    # ---------------------------------------------------------------------
+    path('api/v1/auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/v1/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+
+    # ---------------------------------------------------------------------
+    # 📦 Aplicativos da API
+    # ---------------------------------------------------------------------
+    path('api/v1/cakes/', include('cakes.urls', namespace='cakes')),
+    path('api/v1/supplies/', include('supplies.urls', namespace='supplies')),
+    path("stock/", include("stock.urls", namespace="stock")),
+    path("production/", include("production.urls", namespace="production")),
+    path("catalog/", include("catalog.urls", namespace="catalog")),
+
+    # ---------------------------------------------------------------------
+    # 📊 Documentação Swagger UI
+    # ---------------------------------------------------------------------
+    path('api/v1/docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+
+    # ---------------------------------------------------------------------
+    # ⚙️ Dashboards internos
+    # ---------------------------------------------------------------------
+    path("admin/supplies/", include("supplies.dashboards.urls", namespace="supplies_dashboards")),
+
+    # ---------------------------------------------------------------------
+    # 🌐 Site Público (Frontend)
+    # ---------------------------------------------------------------------
+    path("", include("showcase.urls", namespace="showcase")),
+]
+
+# -------------------------------------------------------------------------
+# 🖼️ Suporte a arquivos estáticos e mídia
+# -------------------------------------------------------------------------
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

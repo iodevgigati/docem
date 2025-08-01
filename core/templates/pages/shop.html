@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Catálogo - Doceria{% endblock %}
+
+{% block content %}
+<section class="shop1-con classic-con position-relative">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="sidebar sticky-sidebar col-lg-3">
+                {% include "components/catalog/sidebar.html" %}
+            </div>
+
+            <!-- 🛍️ Listagem de Produtos -->
+            <div class="col-lg-9">
+                <div class="row default-sorting-con">
+                    <div class="col-12">
+                        <div class="top-icons d-flex justify-content-between align-items-center" data-aos="fade-up">
+                            <div class="icons-list">
+                                <figure class="grid icon mb-0">
+                                    <img src="{% static 'assets/images/shop-gridicon.png' %}" alt="Exibição em grade" class="img-fluid">
+                                </figure>
+                                <figure class="list icon mb-0">
+                                    <img src="{% static 'assets/images/shop-listicon.png' %}" alt="Exibição em lista" class="img-fluid">
+                                </figure>
+                                <span>Mostrando {{ products|length }} produtos</span>
+                            </div>
+                            <div id="toolbar">
+                                <form method="get">
+                                    <select class="form-control" name="order" onchange="this.form.submit()" aria-label="Ordenar produtos">
+                                        <option value="">Ordenação Padrão</option>
+                                        <option value="price" {% if order == 'price' %}selected{% endif %}>Preço: Menor para Maior</option>
+                                        <option value="name" {% if order == 'name' %}selected{% endif %}>Nome A-Z</option>
+                                    </select>
+                                    {% if search_query %}
+                                        <input type="hidden" name="q" value="{{ search_query }}">
+                                    {% endif %}
+                                    {% if type_filter %}
+                                        <input type="hidden" name="type" value="{{ type_filter }}">
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listagem de produtos -->
+                <div class="row shop-products-con" data-aos="fade-up">
+                    {% for product in products %}
+                        <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6">
+                            <div class="classic-box">
+                                <div class="classic_image_box box{{ forloop.counter }}">
+                                    <figure class="mb-0">
+                                        <img src="{{ product.display_image }}" 
+                                             alt="{{ product.name|default:'Produto sem nome' }}" 
+                                             class="img-fluid" loading="lazy">
+                                    </figure>
+                                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                </div>
+                                <div class="classic_box_content">
+                                    <div class="text_wrapper position-relative">
+                                        <h6>{{ product.name }}</h6>
+                                        <div class="rating">
+                                            <i class="fa-solid fa-star"></i>
+                                            <span>{{ product.rating|default:"0" }}/5</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-size-16">{{ product.description|truncatewords:10 }}</p>
+                                    <div class="price_wrapper position-relative">
+                                        <span class="dollar {% if 'sob consulta' in product.display_price|lower %}no-price{% endif %}">
+                                            {{ product.display_price }}
+                                        </span>
+                                        <a href="#" onclick="alert('Função de carrinho indisponível no momento'); return false;">
+                                            <img src="{% static 'assets/images/cart.png' %}" alt="Carrinho" class="img-fluid">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>Nenhum produto encontrado.</p>
+                    {% endfor %}
+                </div>
+
+                <!-- 📑 Paginação -->
+                {% if products.has_other_pages %}
+                    <ul class="pagination" data-aos="fade-up">
+                        {% if products.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ products.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if order %}&order={{ order }}{% endif %}" aria-label="Página anterior">«</a>
+                            </li>
+                        {% endif %}
+                        {% for num in products.paginator.page_range %}
+                            <li class="page-item {% if num == products.number %}active{% endif %}">
+                                <a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}{% if order %}&order={{ order }}{% endif %}" aria-label="Página {{ num }}">{{ num }}</a>
+                            </li>
+                        {% endfor %}
+                        {% if products.has_next %}
+                            <li class="page-item next">
+                                <a class="page-link" href="?page={{ products.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if order %}&order={{ order }}{% endif %}" aria-label="Próxima página">»</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

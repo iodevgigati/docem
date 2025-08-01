@@ -1,0 +1,49 @@
+<div class="col-md-6 mb-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-bottom-0 d-flex align-items-center">
+      <i class="fas fa-chart-pie me-2 text-info"></i>
+      <h5 class="mb-0">{{ title }}</h5>
+    </div>
+    <div class="card-body">
+      <canvas id="{{ chart_id }}" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ctx_{{ chart_id }} = document.getElementById('{{ chart_id }}');
+  if (ctx_{{ chart_id }}) {
+    new Chart(ctx_{{ chart_id }}, {
+      type: 'pie',
+      data: {
+        labels: {{ labels|default:"[]"|safe }},
+        datasets: [{
+          data: {{ data|default:"[]"|safe }},
+          backgroundColor: {{ colors|default:"[]"|safe }},
+          borderColor: '#fff',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: "#666" }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                const value = context.raw;
+                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                const percent = ((value / total) * 100).toFixed(1);
+                return `${context.label}: ${value} (${percent}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+</script>

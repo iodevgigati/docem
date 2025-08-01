@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------------
+   AJUSTES DE ALTURA E ESTILO PARA COLUNA DE DRAG-AND-DROP NO ADMIN
+   Local: C:\Users\Iury Coelho\projetos\confectionery-api\static\css\admin_custom.css
+------------------------------------------------------------------ */
+
+/* Reduz altura da célula que contém o handle (linha tracejada) */
+td.field-_reorder_ {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  vertical-align: middle;
+}
+
+/* Ajusta comprimento e estilo da linha tracejada */
+td.field-_reorder_ .drag.handle {
+  width: 40px !important;               /* comprimento do tracinho */
+  height: 12px !important;
+  line-height: 12px !important;
+  min-height: 12px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;            /* centraliza horizontalmente */
+  opacity: 0.4;
+  background-size: 2px 2px !important;  /* mantém padrão tracejado leve */
+  border: none !important;
+}
+
+/* Ícone ☰ do handler lateral (caso esteja usando separadamente) */
+td.field-drag_handler .drag-handler {
+  font-size: 12px !important;
+  line-height: 12px !important;
+  opacity: 0.6;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+
+/* Estilo visual para os fornecedores selecionados no ManyToMany */
+.select2-selection__choice {
+    background-color: #007bff !important;   /* azul vivo */
+    color: white !important;
+    border: none !important;
+    padding: 2px 6px;
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+
+/* ============================
+   Alinhar as células ao centro
+   ============================ */
+
+/* Alinha verticalmente todas as células (th/td) do changelist */
+#result_list th,
+#result_list td {
+  vertical-align: middle !important;
+}
+
+/* Opcional: reduz um pouco o padding das colunas de texto
+   para diminuir o "respiro" acima/abaixo do texto */
+#result_list td:not(.field-thumbnail),
+#result_list th:not(.field-thumbnail) {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* Garante uma largura fixa para a coluna da miniatura
+   e evita que ela “empurre” as outras colunas */
+#result_list td.field-thumbnail,
+#result_list th.field-thumbnail {
+  width: 100px; /* ajuste se quiser */
+}
+
+/* (Opcional) Se quiser centralizar ainda mais o conteúdo de algumas colunas específicas */
+#result_list td.field-name,
+#result_list td.field-category {
+  /* Se quiser forçar flex para centralizar vertical + horizontal, use:
+  display: flex;
+  align-items: center;
+  */
+  line-height: 1.2;  /* ajuda a “compactar” o texto */
+}

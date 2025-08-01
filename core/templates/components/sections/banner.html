@@ -1,0 +1,33 @@
+{% load static %}
+
+<section class="banner-con position-relative">
+  <figure class="banner-lefttopimage mb-0">
+    <img src="{% static 'assets/images/banner-lefttopimage.png' %}" alt="decorativo" class="img-fluid" />
+  </figure>
+
+  <div class="container position-relative">
+    <div class="row">
+      <div class="col-xl-7 col-lg-6 col-md-12">
+        <div class="banner_content" data-aos="fade-up">
+          <h3>{{ banner.subtitle|default:"Bem-vindo à" }}</h3>
+          <h1>{{ banner.title|default:"Confeitaria <span>Autêntica</span>"|safe }}</h1>
+          <p>{{ banner.text|default:"Bolos e doces feitos com amor e ingredientes selecionados." }}</p>
+          {% if banner.button_url and banner.button_text %}
+            <a href="{{ banner.button_url }}" class="text-decoration-none all_button">
+              {{ banner.button_text }} <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-xl-5 col-lg-6 col-md-12"></div>
+    </div>
+
+    <figure class="banner-image mb-0" data-aos="zoom-in">
+      {% if banner.image_url %}
+        <img src="{{ banner.image_url }}" alt="Banner principal" class="img-fluid" />
+      {% else %}
+        <img src="{% static 'assets/images/banner-image.png' %}" alt="Banner padrão" class="img-fluid" />
+      {% endif %}
+    </figure>
+  </div>
+</section>

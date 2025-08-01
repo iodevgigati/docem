@@ -1,0 +1,176 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        padding: 20px;
+    }
+
+    .etiquetas-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: center;
+    }
+
+    .label-container {
+        flex: 1 1 320px;
+        max-width: 360px;
+        height: auto;
+        padding: 16px;
+        border: 2px dashed #333;
+        background-color: #fff;
+        border-radius: 10px;
+        box-sizing: border-box;
+        page-break-inside: avoid;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+    }
+
+    .label-container .header {
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .label-container .header h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .label-container .header small {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .label-container .qr {
+        text-align: center;
+        flex-shrink: 0;
+        margin: 10px 0;
+    }
+
+    .label-container .qr img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .label-container .info {
+        font-size: 14px;
+        line-height: 1.4;
+        flex-shrink: 0;
+    }
+
+    .label-container .info p {
+        margin: 4px 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .label-container .info strong {
+        display: inline-block;
+        width: 110px;
+        color: #000;
+    }
+
+    .label-container .footer {
+        font-size: 11px;
+        text-align: center;
+        color: #777;
+        flex-shrink: 0;
+        margin-top: 8px;
+    }
+
+    .no-print {
+        text-align: right;
+        margin-bottom: 20px;
+    }
+
+    .no-print button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        font-size: 14px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .no-print button:hover {
+        background-color: #0056b3;
+    }
+
+    @media print {
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        .no-print,
+        .button,
+        .print-all-button {
+            display: none !important;
+        }
+
+        .etiquetas-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .label-container {
+            width: 95mm;
+            height: 55mm;
+            padding: 6mm;
+            margin: 0 0 12mm 0;
+            border: 1px dashed black;
+            background: white;
+            color: black;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .etiquetas-grid .label-container {
+            width: 48%;
+            margin-bottom: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 20px;">
+
+    <h2 style="display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-print"></i> Etiquetas de Locais Selecionados
+    </h2>
+
+    <p style="margin-bottom: 24px;">
+        Imprima as etiquetas abaixo e cole nos respectivos locais físicos.
+    </p>
+
+    <div class="no-print">
+        <button onclick="window.print()" class="button btn-primary">🖨️ Imprimir Todas</button>
+    </div>
+
+    <div class="etiquetas-grid">
+        {% for location in locations %}
+            {% include "components/label_stocklocation.html" with location=location %}
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

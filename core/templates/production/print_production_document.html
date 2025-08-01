@@ -1,0 +1,71 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'css/production_document.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="doc-container">
+  <div class="header">
+    <h1>Ordem de Produção</h1>
+    <img src="{% static 'img/logo.png' %}" alt="Logo" height="80">
+  </div>
+
+  <div class="section">
+    <h2>Identificação</h2>
+    <div class="info">
+      <p><strong>ID:</strong> {{ order.id }}</p>
+      <p><strong>Produto:</strong> {{ order.display_product }}</p>
+      <p><strong>Qtd. a Produzir:</strong> {{ order.quantity }}</p>
+      <p><strong>Data Programada:</strong> {{ order.scheduled_date|date:"d/m/Y" }}</p>
+      <p><strong>Início:</strong> ____/____/______ ____:____</p>
+      <p><strong>Término:</strong> ____/____/______ ____:____</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Ingredientes</h2>
+    <ul>
+      {% if order.cake.composition %}
+        {% for ing in order.cake.composition.ingredients.all %}
+          <li>{{ ing.name }} – {{ ing.description }}</li>
+        {% endfor %}
+      {% else %}
+        <li>Sem composição cadastrada.</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Modo de Preparo</h2>
+    <p>{{ order.cake.internal_notes|default:"Não informado." }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Etapas de Execução</h2>
+    <div class="checklist">
+      {% if order.steps.exists %}
+        {% for step in order.steps.all %}
+          <p>[  ] {{ step.get_step_type_display }} — {{ step.instructions|default:"(sem instruções)" }}</p>
+        {% endfor %}
+      {% else %}
+        <p>Etapas não cadastradas.</p>
+      {% endif %}
+      <br>
+      <p><strong>Responsável:</strong> ___________________________</p>
+      <p><strong>Data de Execução:</strong> ____/____/______</p>
+    </div>
+  </div>
+
+  <div class="section" style="text-align: center; margin-top: 40px;">
+    {% if qr_code_url %}
+      <p><strong>Escaneie para visualizar ou atualizar esta ordem:</strong></p>
+      <img src="{{ qr_code_url }}" alt="QR Code" width="120">
+    {% endif %}
+  </div>
+
+  <div class="footer">
+    Documento gerado em {{ now|date:"d/m/Y H:i" }}
+  </div>
+</div>
+{% endblock %}

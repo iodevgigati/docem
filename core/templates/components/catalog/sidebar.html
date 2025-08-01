@@ -1,0 +1,94 @@
+{% load static %}
+
+<div class="sidebar sticky-sidebar">
+    <div class="theiaStickySidebar">
+
+        <!-- 🔎 Busca -->
+        <div class="widget widget-newsletter aos-init aos-animate" data-aos="fade-up">
+            <form id="widget-search-form-sidebar" class="form-inline" method="get" action="{% url 'catalog:catalog_shop' %}">
+                <div class="input-group">
+                    <input type="text" aria-required="true" name="q"
+                           class="form-control widget-search-form"
+                           placeholder="Search" value="{{ search_query|default:'' }}">
+                    <div class="input-group-append">
+                        <span class="input-group-btn">
+                            <button type="submit" id="widget-widget-search-form-button" class="btn">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 📂 Categorias -->
+        <div class="widget widget-categories aos-init aos-animate" data-aos="fade-up">
+            <div class="widget-title font_weight_600">Categories</div>
+            <ul class="list-unstyled mb-0">
+                {% for category in categories %}
+                    <li class="cat-item">
+                        <a href="{% url 'catalog:catalog_category_detail' category.slug %}">
+                            {{ category.name }} ({{ category.product_count }})
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="cat-item">No categories available</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- 💰 Filtro de preço -->
+        <div class="widget filter aos-init aos-animate" data-aos="fade-up">
+            <div class="widget-title font_weight_600">Filter by Price</div>
+            <div class="wrapper">
+                <fieldset class="filter-price">
+                    <div class="price-field">
+                        <input type="range" min="5" max="50" value="5" id="lower">
+                        <input type="range" min="5" max="50" value="50" id="upper">
+                    </div>
+                    <div class="price-wrap">
+                        <span class="price-title">Range:</span>
+                        <div class="price-wrap-1">
+                            <input id="one">
+                            <label for="one">$</label>
+                        </div>
+                        <div class="price-wrap_line">-</div>
+                        <div class="price-wrap-2">
+                            <input id="two">
+                            <label for="two">$</label>
+                        </div>
+                    </div>
+                </fieldset> 
+            </div>
+        </div>
+
+        <!-- ⭐ Produtos em Destaque -->
+        <div class="widget product aos-init aos-animate" data-aos="fade-up">
+            <div class="widget-title font_weight_600">Produtos em Destaque</div>
+            {% for product in featured_products %}
+                <div class="product-box">
+                    <figure class="image image{{ forloop.counter }} mb-0">
+                        <img src="{% if product.cover_image %}{{ product.cover_image.url }}{% else %}{% static 'assets/images/no-image.png' %}{% endif %}"
+                            alt="{{ product.name }}" class="img-fluid" loading="lazy">
+                    </figure>
+                    <div class="content">
+                        <span class="heading">{{ product.name }}</span>
+                        {% if product.old_price %}
+                            <span class="money old-price">${{ product.old_price|floatformat:2 }}</span>
+                        {% endif %}
+                        {% if product.price %}
+                            <span class="money new-price">${{ product.price|floatformat:2 }}</span>
+                        {% else %}
+                            <span class="money new-price">Preço sob consulta</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <p>No featured products available</p>
+            {% endfor %}
+        </div>
+
+
+
+    </div>
+</div>

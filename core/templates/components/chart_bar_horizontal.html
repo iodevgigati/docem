@@ -1,0 +1,61 @@
+<div class="col-md-6 mb-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-bottom-0 d-flex align-items-center">
+      <i class="fas fa-chart-bar me-2 text-info"></i>
+      <h5 class="mb-0">{{ title }}</h5>
+    </div>
+    <div class="card-body">
+      <canvas id="{{ chart_id }}" height="300"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ctx_{{ chart_id }} = document.getElementById('{{ chart_id }}');
+  if (ctx_{{ chart_id }}) {
+    new Chart(ctx_{{ chart_id }}, {
+      type: 'bar',
+      data: {
+        labels: {{ labels|default:"[]"|safe }},
+        datasets: [{
+          label: '{{ dataset_label|default:"Quantidade" }}',
+          data: {{ data|default:"[]"|safe }},
+          backgroundColor: {{ colors|default:"['#17a2b8', '#007bff', '#dc3545', '#28a745']"|safe }},
+          borderRadius: 6,
+          barThickness: 24
+        }]
+      },
+      options: {
+        indexAxis: 'y',  // <- Define eixo horizontal
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { color: "#666" },
+            grid: { color: "#f0f0f0" }
+          },
+          y: {
+            ticks: { color: "#666" },
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#f8f9fa',
+            titleColor: '#333',
+            bodyColor: '#333',
+            borderColor: '#dee2e6',
+            borderWidth: 1,
+            callbacks: {
+              label: function (context) {
+                return `${context.dataset.label}: ${context.raw}`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+</script>

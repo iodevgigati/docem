@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+  <h1 class="mb-4"><i class="fas fa-boxes"></i> Dashboard de Estoque</h1>
+
+  <!-- MÉTRICAS EM CARDS -->
+  <div class="row">
+    {% include "components/card_metric.html" with title="Total de Itens" value=total_items bg_color="#007bff" icon="fas fa-boxes" variation_text=total_items_variation_text variation_positive=total_items_variation_positive %}
+    {% include "components/card_metric.html" with title="Itens Vencidos" value=total_expired bg_color="#dc3545" icon="fas fa-skull-crossbones" variation_text=expired_variation_text variation_positive=False %}
+    {% include "components/card_metric.html" with title="Locais Críticos" value=critical_locations bg_color="#6f42c1" icon="fas fa-warehouse" variation_text=critical_locations_variation_text variation_positive=False %}
+    {% include "components/card_metric.html" with title="Movimentações (24h)" value=recent_movements bg_color="#0d6efd" icon="fas fa-sync-alt" variation_text=movement_variation_text variation_positive=True %}
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div class="row">
+    {% include "components/chart_bar.html" with title="Giro por Item (últimos 30 dias)" chart_id="turnoverChart" labels=turnover_labels data=turnover_data %}
+    {% include "components/chart_doughnut.html" with title="Status do Estoque" chart_id="stockStatusChart" labels=stock_status_labels data=stock_status_data colors=stock_status_colors %}
+    {% include "components/chart_doughnut.html" with title="Distribuição por Categoria de Insumo" chart_id="categoryChart" labels=category_labels data=category_data colors=category_colors %}
+    {% include "components/chart_bar_horizontal.html" with title="Distribuição por Local de Armazenamento" chart_id="locationChart" labels=location_labels data=location_data colors=location_colors %}
+
+  </div>
+  
+</div>
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0"></script>
+{% endblock %}

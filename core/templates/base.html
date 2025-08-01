@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    {% include "components/head.html" %}
+  </head>
+  <body>
+
+    <!-- Botão flutuante e banner wrapper -->
+    <a id="button"></a>
+    <div class="home1_banner_outer position-relative">
+
+      <!-- Cabeçalho -->
+      {% include "components/header.html" %}
+
+      <!-- Conteúdo da página -->
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+
+    </div> <!-- fechamento da div do banner -->
+
+    <!-- Formulário de busca (componente) -->
+    {% include "components/search.html" %}
+
+    <!-- Rodapé -->
+    {% include "components/footer.html" %}
+
+    <!-- Scripts -->
+    {% include "components/scripts.html" %}
+  </body>
+</html>

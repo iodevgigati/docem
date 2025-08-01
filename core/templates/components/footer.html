@@ -1,0 +1,54 @@
+{% load static %}
+<!-- START FOOTER AREA -->
+<footer class="footer-area bg-dark text-white pt-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Logo e descrição -->
+      <div class="col-md-4">
+        <a href="/" class="d-block mb-3">
+          <img src="{% static 'assets/images/logo.png' %}" alt="Logo da Confeitaria" style="max-height: 50px;">
+        </a>
+        <p class="small text-muted">
+          Criamos bolos e doces que encantam todos os sentidos. Da nossa cozinha para o seu momento especial.
+        </p>
+      </div>
+
+      <!-- Links úteis -->
+      <div class="col-md-4">
+        <h5 class="mb-3">Links Rápidos</h5>
+        <ul class="list-unstyled small">
+          <li><a href="/" class="text-white-50 text-decoration-none">Início</a></li>
+          <li><a href="/catalogo/" class="text-white-50 text-decoration-none">Catálogo</a></li>
+          <li><a href="/sobre/" class="text-white-50 text-decoration-none">Sobre Nós</a></li>
+          <li><a href="/contato/" class="text-white-50 text-decoration-none">Contato</a></li>
+          <li><a href="/politica-de-privacidade/" class="text-white-50 text-decoration-none">Política de Privacidade</a></li>
+        </ul>
+      </div>
+
+      <!-- Redes sociais -->
+      <div class="col-md-4">
+        <h5 class="mb-3">Redes Sociais</h5>
+        <ul class="list-inline mb-0">
+          <li class="list-inline-item me-2">
+            <a href="https://www.instagram.com/suaconfeitaria" class="text-white-50 fs-5" target="_blank"><i class="fab fa-instagram"></i></a>
+          </li>
+          <li class="list-inline-item me-2">
+            <a href="https://www.facebook.com/suaconfeitaria" class="text-white-50 fs-5" target="_blank"><i class="fab fa-facebook"></i></a>
+          </li>
+          <li class="list-inline-item me-2">
+            <a href="https://wa.me/5599999999999" class="text-white-50 fs-5" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Rodapé final -->
+    <div class="row mt-4">
+      <div class="col-12 text-center small text-white-50 py-3 border-top border-white-10">
+        &copy; {% now "Y" %} Confeitaria. Todos os direitos reservados.
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- END FOOTER AREA -->

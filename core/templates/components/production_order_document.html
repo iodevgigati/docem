@@ -1,0 +1,63 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'css/production_document.css' %}">
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: auto; padding: 30px;">
+    <h1 style="border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 20px;">
+        🧾 Ficha de Produção — Ordem {{ order.id }}
+    </h1>
+
+    <h3>📦 Produto: {{ order.display_product }}</h3>
+    <p><strong>Data Programada:</strong> {{ order.scheduled_date }}</p>
+    <p><strong>Responsável:</strong> {{ order.responsible }}</p>
+    <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+
+    <hr>
+
+    <h4>📊 Quantitativos</h4>
+    <ul>
+        <li><strong>Qtd. Planejada:</strong> {{ order.quantity }}</li>
+        <li><strong>Qtd. Produzida:</strong> {{ order.produced_quantity|default:"—" }}</li>
+        <li><strong>Perda:</strong> {{ order.waste_quantity|default:"—" }}</li>
+        <li><strong>Retrabalho:</strong> {{ order.rework_quantity|default:"—" }}</li>
+        <li><strong>Eficiência:</strong> {{ order.efficiency_score }}%</li>
+    </ul>
+
+    <hr>
+
+    <h4>🕒 Tempo de Produção</h4>
+    <ul>
+        <li><strong>Início:</strong> {{ order.started_at|date:"d/m/Y H:i" }}</li>
+        <li><strong>Término:</strong> {{ order.finished_at|date:"d/m/Y H:i" }}</li>
+        <li><strong>Duração:</strong> {{ order.production_duration_seconds|divisibleby:60 }} min</li>
+    </ul>
+
+    <hr>
+
+    <h4>📋 Etapas</h4>
+    <ul>
+        {% for step in order.steps.all %}
+            <li>
+                <strong>{{ step.get_step_type_display }}:</strong>
+                {% if step.is_completed %}
+                    ✅ Concluída ({{ step.duration_display }})
+                {% elif step.started_at %}
+                    🔄 Em execução
+                {% else %}
+                    ⏳ Pendente
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if order.notes %}
+        <hr>
+        <h4>📝 Observações</h4>
+        <p>{{ order.notes }}</p>
+    {% endif %}
+</div>
+{% endblock %}

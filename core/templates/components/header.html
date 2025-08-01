@@ -1,0 +1,59 @@
+{% load static %}
+<header class="header">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-light p-0">
+      <!-- LOGO -->
+      <a class="navbar-brand" href="{% url 'showcase:index' %}">
+        <figure class="logo mb-0">
+          <img src="{% static 'assets/images/logo.png' %}" alt="Logo Doceria" class="img-fluid">
+        </figure>
+      </a>
+
+      <!-- BOTÃO MENU MOBILE -->
+      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+        aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- LINKS DO MENU -->
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/' %}active{% endif %}" 
+               href="{% url 'showcase:index' %}">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/sobre' in request.path %}active{% endif %}" 
+               href="{% url 'showcase:about' %}">Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/catalogo' in request.path %}active{% endif %}" 
+               href="{% url 'catalog:catalog_shop' %}">Catálogo</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if '/contato' in request.path %}active{% endif %}" 
+               href="{% url 'showcase:contact' %}">Contato</a>
+          </li>
+        </ul>
+
+        <!-- ÍCONES À DIREITA -->
+        <div class="last_list d-flex align-items-center gap-3">
+          <a class="text-decoration-none search-box icon" href="#search" aria-label="Buscar">
+            <img src="{% static 'assets/images/header-magnifyingglass.png' %}" alt="Buscar" class="img-fluid">
+          </a>
+          <a class="text-decoration-none cart icon position-relative" 
+             href="{% url 'catalog:catalog_shop' %}" aria-label="Carrinho">
+            <img src="{% static 'assets/images/header-cart.png' %}" alt="Carrinho" class="img-fluid">
+            <span>0</span>
+          </a>
+          <a class="text-decoration-none contact_us" href="{% url 'showcase:contact' %}">
+            Contato <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

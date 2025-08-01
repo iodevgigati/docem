@@ -1,0 +1,38 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block content %}
+  {{ block.super }}
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const cronometros = document.querySelectorAll(".cronometro");
+
+        cronometros.forEach(el => {
+            const inicioStr = el.dataset.inicio;
+            if (!inicioStr) return;
+
+            const inicio = new Date(inicioStr);
+
+            const atualizar = () => {
+                const agora = new Date();
+                let diff = Math.floor((agora - inicio) / 1000);
+                const horas = Math.floor(diff / 3600);
+                const minutos = Math.floor((diff % 3600) / 60);
+                const segundos = diff % 60;
+
+                // Cor com base na duração
+                let cor = "#28a745"; // verde
+                if (horas >= 3) cor = "#dc3545";
+                else if (horas >= 1) cor = "#ffc107";
+
+                el.innerHTML = `<b style="color:${cor};">` +
+                    `${horas > 0 ? horas + "h " : ""}${minutos}min ${segundos}s</b>`;
+            };
+
+            atualizar();
+            setInterval(atualizar, 1000);
+        });
+    });
+  </script>
+{% endblock %}

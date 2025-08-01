@@ -1,0 +1,29 @@
+<div class="label-container">
+    <div class="header">
+        <h2>{{ location.name }}</h2>
+        <small>{{ location.get_type_display }}</small>
+    </div>
+
+    <div class="qr">
+        {% if location.qr_code_image %}
+            <img src="{{ location.qr_code_image.url }}" alt="QR Code">
+        {% endif %}
+    </div>
+
+    <div class="info">
+        {% if location.capacity %}
+            <p><strong>Capacidade:</strong> {{ location.capacity }} m³</p>
+        {% endif %}
+        {% if location.reference %}
+            <p><strong>Referência:</strong> {{ location.reference }}</p>
+        {% endif %}
+        <p><strong>Código:</strong> {{ location.code }}</p>
+        {% if location.responsible %}
+            <p><strong>Responsável:</strong> {{ location.responsible }}</p>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        Gerado em {{ location.updated_at|date:"d/m/Y H:i" }}
+    </div>
+</div>
